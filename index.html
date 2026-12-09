@@ -1,23 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clock</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="clock.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clock: 10 clock designs in one small script</title>
+  <meta name="description" content="10 ready-made clock designs. Add one line of HTML and pick a design by name.">
+  <link rel="stylesheet" href="clock.css">
+  <link rel="stylesheet" href="demo.css">
+  <script src="clock.js" defer></script>
 </head>
 <body>
-    
-    <div class="clock">
-        <div class="hand hour"></div>
-        <div class="hand minute"></div>
-        <div class="hand second"></div>
-        <div class="numbers"></div>
-        <div class="points"></div>
-        <div class="current-time">10:10:30 AM</div>
-    </div>
-    
+
+  <header class="hero">
+    <h1>Clock</h1>
+    <p>10 clock designs in one small script. No libraries and no build step: add one line of HTML and pick a design by name.</p>
+    <a class="hero-link" href="#how-to-use">How to use</a>
+  </header>
+
+  <main>
+    <section class="grid" aria-label="Clock designs">
+
+      <article class="card">
+        <div class="stage stage--light"><div data-clock="classic" data-size="220"></div></div>
+        <div class="info">
+          <span class="num">01</span>
+          <h2>Classic</h2>
+          <p>A wall clock with numbers, minute marks, a red second hand and the time written under the centre.</p>
+          <code>&lt;div data-clock="classic"&gt;&lt;/div&gt;</code>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="stage stage--dark"><div data-clock="midnight" data-size="220"></div></div>
+        <div class="info">
+          <span class="num">02</span>
+          <h2>Midnight</h2>
+          <p>Navy face, gold Roman numerals and today's date. Made for elegant, dark pages.</p>
+          <code>&lt;div data-clock="midnight"&gt;&lt;/div&gt;</code>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="stage stage--light"><div data-clock="minimal" data-size="220"></div></div>
+        <div class="info">
+          <span class="num">03</span>
+          <h2>Minimal</h2>
+          <p>Just four marks, thin hands and an orange second hand. Quiet enough for any layout.</p>
+          <code>&lt;div data-clock="minimal"&gt;&lt;/div&gt;</code>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="stage stage--dark"><div data-clock="neon" data-size="220"></div></div>
+        <div class="info">
+          <span class="num">04</span>
+          <h2>Neon</h2>
+          <p>Glowing cyan, pink and yellow lines on black, like a neon sign.</p>
+          <code>&lt;div data-clock="neon"&gt;&lt;/div&gt;</code>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="stage stage--light"><div data-clock="bauhaus" data-size="220"></div></div>
+        <div class="info">
+          <span class="num">05</span>
+          <h2>Bauhaus</h2>
+          <p>Bold blue, red and yellow hands with big 12, 3, 6 and 9. Simple shapes, strong colours.</p>
+          <code>&lt;div data-clock="bauhaus"&gt;&lt;/div&gt;</code>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="stage stage--glass"><div data-clock="glass" data-size="220"></div></div>
+        <div class="info">
+          <span class="num">06</span>
+          <h2>Glass</h2>
+          <p>A frosted glass face with white hands. Put it on a colourful or photo background.</p>
+          <code>&lt;div data-clock="glass"&gt;&lt;/div&gt;</code>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="stage stage--dark"><div data-clock="digital" data-size="220"></div></div>
+        <div class="info">
+          <span class="num">07</span>
+          <h2>Digital</h2>
+          <p>Green LED-style numbers with a blinking colon, AM/PM and the date.</p>
+          <code>&lt;div data-clock="digital"&gt;&lt;/div&gt;</code>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="stage stage--dark"><div data-clock="rings" data-size="220"></div></div>
+        <div class="info">
+          <span class="num">08</span>
+          <h2>Rings</h2>
+          <p>Three rings fill up as time passes: outer for hours, middle for minutes, inner for seconds.</p>
+          <code>&lt;div data-clock="rings"&gt;&lt;/div&gt;</code>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="stage stage--dark"><div data-clock="binary" data-size="220"></div></div>
+        <div class="info">
+          <span class="num">09</span>
+          <h2>Binary</h2>
+          <p>Each column is one digit of the time. Add up the lit dots (8, 4, 2, 1) to read it.</p>
+          <code>&lt;div data-clock="binary"&gt;&lt;/div&gt;</code>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="stage stage--light"><div data-clock="words" data-size="220"></div></div>
+        <div class="info">
+          <span class="num">10</span>
+          <h2>Words</h2>
+          <p>Tells the time in plain English, like "quarter past ten", with the exact time below.</p>
+          <code>&lt;div data-clock="words"&gt;&lt;/div&gt;</code>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="guide" id="how-to-use">
+      <h2>How to use</h2>
+
+      <h3>1. Add the two files</h3>
+      <p>Copy <code>clock.css</code> and <code>clock.js</code> into your site, then link them in your page's <code>&lt;head&gt;</code>:</p>
+<pre><code>&lt;link rel="stylesheet" href="clock.css"&gt;
+&lt;script src="clock.js" defer&gt;&lt;/script&gt;</code></pre>
+
+      <h3>2. Place a clock</h3>
+      <p>Put this where you want the clock, and change <code>neon</code> to the name of any design above:</p>
+<pre><code>&lt;div data-clock="neon"&gt;&lt;/div&gt;</code></pre>
+
+      <h3>3. Change it with options (optional)</h3>
+<pre><code>&lt;div data-clock="minimal"
+     data-size="200"
+     data-time-zone="Asia/Dhaka"
+     data-label="Dhaka"&gt;&lt;/div&gt;</code></pre>
+
+      <table>
+        <thead><tr><th>HTML attribute</th><th>JavaScript option</th><th>Default</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>data-clock</code></td><td><code>theme</code></td><td><code>classic</code></td><td>Design name: classic, midnight, minimal, neon, bauhaus, glass, digital, rings, binary or words.</td></tr>
+          <tr><td><code>data-size</code></td><td><code>size</code></td><td><code>300</code></td><td>Size in pixels. Analog clocks are this wide; the others scale to match.</td></tr>
+          <tr><td><code>data-time-zone</code></td><td><code>timeZone</code></td><td>visitor's time</td><td>Show another place's time, e.g. <code>Europe/London</code>.</td></tr>
+          <tr><td><code>data-label</code></td><td><code>label</code></td><td>none</td><td>Text under the clock, such as a city name.</td></tr>
+          <tr><td><code>data-hour12</code></td><td><code>hour12</code></td><td><code>true</code></td><td><code>false</code> shows 24-hour time. Binary is 24-hour by default.</td></tr>
+          <tr><td><code>data-seconds</code></td><td><code>showSeconds</code></td><td><code>true</code></td><td><code>false</code> hides the seconds.</td></tr>
+          <tr><td><code>data-date</code></td><td><code>showDate</code></td><td><code>true</code></td><td><code>false</code> hides the date (Midnight, Digital, Rings, Words).</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Or create clocks with JavaScript</h3>
+<pre><code>const clock = new Clock('#my-clock', { theme: 'rings', size: 250, hour12: false });
+
+clock.destroy();      // remove it
+Clock.themes;         // list of all design names
+Clock.initAll();      // start clocks added to the page later</code></pre>
+
+      <h3>Example: a world clock</h3>
+      <div class="world">
+        <div data-clock="minimal" data-size="150" data-time-zone="Asia/Dhaka" data-label="Dhaka"></div>
+        <div data-clock="minimal" data-size="150" data-time-zone="Europe/London" data-label="London"></div>
+        <div data-clock="minimal" data-size="150" data-time-zone="America/New_York" data-label="New York"></div>
+      </div>
+<pre><code>&lt;div data-clock="minimal" data-size="150" data-time-zone="Asia/Dhaka" data-label="Dhaka"&gt;&lt;/div&gt;
+&lt;div data-clock="minimal" data-size="150" data-time-zone="Europe/London" data-label="London"&gt;&lt;/div&gt;
+&lt;div data-clock="minimal" data-size="150" data-time-zone="America/New_York" data-label="New York"&gt;&lt;/div&gt;</code></pre>
+    </section>
+  </main>
+
+  <footer class="foot">
+    MIT License · <a href="https://github.com/khmahfuzhasan/clock">View on GitHub</a>
+  </footer>
+
 </body>
-</html> 
+</html>

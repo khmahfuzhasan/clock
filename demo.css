@@ -1,0 +1,109 @@
+/* Styles for the demo page only. Your site needs clock.css, not this file. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f6f4ef;
+  color: #1d1b18;
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a { color: #b0532c; }
+
+.hero {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 72px 24px 40px;
+  text-align: center;
+}
+.hero h1 { margin: 0 0 8px; font-size: 56px; letter-spacing: -.02em; }
+.hero p { margin: 0 0 20px; font-size: 19px; color: #5b554c; }
+.hero-link {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #1d1b18;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+main { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid #e7e2d8;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+}
+.stage--light { background: #efece5; }
+.stage--dark { background: #0e1220; }
+.stage--glass { background: linear-gradient(135deg, #ff7eb3, #7a5cff 50%, #21d4fd); }
+
+.info { position: relative; padding: 18px 22px 22px; }
+.info h2 { margin: 0 0 6px; font-size: 22px; }
+.info p { margin: 0 0 14px; color: #5b554c; font-size: 15px; }
+.num {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  color: #b8b0a2;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #f1ede5;
+  font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.info code { display: inline-block; }
+
+pre {
+  overflow-x: auto;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #1d1b18;
+  color: #f1ede5;
+}
+pre code { padding: 0; background: none; color: inherit; }
+
+.guide { max-width: 860px; margin: 72px auto 0; }
+.guide h2 { font-size: 34px; margin: 0 0 8px; }
+.guide h3 { margin: 32px 0 8px; font-size: 20px; }
+
+table { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid #e7e2d8; text-align: left; vertical-align: top; }
+th { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: #7a7266; }
+
+.world {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  padding: 32px;
+  border-radius: 18px;
+  background: #efece5;
+}
+
+.foot { padding: 56px 24px; text-align: center; color: #7a7266; font-size: 14px; }
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 42px; }
+  th:nth-child(2), td:nth-child(2) { display: none; }
+}

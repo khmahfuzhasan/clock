@@ -1,0 +1,354 @@
+/*!
+ * Clock: 10 clock designs in one small script.
+ * https://github.com/khmahfuzhasan/clock
+ * MIT License
+ *
+ * Every size is in em. The root font size is --size / 20, so an analog face
+ * is always 20em wide and the whole clock scales with the "size" option.
+ */
+
+.clk {
+  --size: 300;
+  display: inline-block;
+  vertical-align: middle;
+  font-size: calc(var(--size) * 1px / 20);
+  line-height: 1;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+.clk *, .clk *::before, .clk *::after { box-sizing: border-box; }
+.clk .clk-words-text { margin: 0; }
+
+.clk-label {
+  margin-top: .9em;
+  text-align: center;
+  font-size: .9em;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+
+/* ---------- analog base ---------- */
+
+.clk-face {
+  position: relative;
+  width: 20em;
+  height: 20em;
+  border-radius: 50%;
+}
+
+.clk-tick {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--tw, .12em);
+  height: var(--th, .55em);
+  background: var(--tc, #666);
+  border-radius: .1em;
+  transform: translate(-50%, -50%) rotate(calc(var(--a) * 1deg)) translateY(calc(var(--edge, -9.1em) + var(--th, .55em) / 2));
+}
+.clk-tick--major {
+  --tw: var(--tw-major, .28em);
+  --th: var(--th-major, 1.1em);
+  background: var(--tc-major, #111);
+}
+
+.clk-num {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(calc(var(--a) * 1deg)) translateY(var(--nr, -7.2em)) rotate(calc(var(--a) * -1deg));
+}
+.clk-num span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  font-size: var(--ns, 1.5em);
+  white-space: nowrap;
+}
+
+.clk-hand {
+  position: absolute;
+  left: 50%;
+  bottom: calc(50% - var(--tail, 0em));
+  width: var(--w);
+  height: calc(var(--len) + var(--tail, 0em));
+  background: var(--c, #111);
+  border-radius: var(--w);
+  transform-origin: 50% calc(100% - var(--tail, 0em));
+  transform: translateX(-50%) rotate(calc(var(--rot, 0) * 1deg));
+  z-index: 2;
+}
+.clk-hand--second { z-index: 3; }
+
+.clk-cap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--cap, .9em);
+  height: var(--cap, .9em);
+  border-radius: 50%;
+  background: var(--cap-c, #111);
+  transform: translate(-50%, -50%);
+  z-index: 4;
+}
+
+.clk-readout {
+  position: absolute;
+  left: 50%;
+  top: 64%;
+  transform: translateX(-50%);
+  font-size: .85em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  z-index: 1;
+}
+
+/* ---------- 1. Classic ---------- */
+
+.clk--classic .clk-face {
+  background: radial-gradient(circle at 50% 40%, #fff, #e6e6e6);
+  border: .45em solid #a2a2a2;
+  box-shadow: 0 0 0 .25em #202020, 0 .6em 1.4em rgba(0, 0, 0, .35);
+  font-family: "Century Gothic", "Avenir Next", Futura, sans-serif;
+  color: #111;
+  --edge: -8.9em;
+  --tc: #777;
+  --nr: -6.6em;
+}
+.clk--classic .clk-hand--hour   { --w: .5em;  --len: 5em; }
+.clk--classic .clk-hand--minute { --w: .32em; --len: 7em; }
+.clk--classic .clk-hand--second { --w: .12em; --len: 8.2em; --tail: 1.6em; --c: #d62828; }
+.clk--classic .clk-readout { color: #333; }
+
+/* ---------- 2. Midnight ---------- */
+
+.clk--midnight .clk-face {
+  background: radial-gradient(circle at 50% 35%, #22355e, #0b1426 72%);
+  border: .3em solid #c9a227;
+  box-shadow: 0 0 0 .14em #0b1426, 0 0 0 .3em rgba(201, 162, 39, .45), 0 .8em 2em rgba(0, 0, 0, .5);
+  font-family: Georgia, "Times New Roman", serif;
+  color: #e6c35c;
+  --edge: -9em;
+  --tw: .08em;
+  --th: .4em;
+  --tc: rgba(201, 162, 39, .55);
+  --tw-major: .16em;
+  --th-major: .75em;
+  --tc-major: #e6c35c;
+  --nr: -7.2em;
+  --ns: 1.25em;
+  --c: #e6c35c;
+  --cap: .8em;
+  --cap-c: #e6c35c;
+}
+.clk--midnight .clk-hand--hour   { --w: .45em; --len: 4.8em; }
+.clk--midnight .clk-hand--minute { --w: .28em; --len: 6.8em; }
+.clk--midnight .clk-hand--second { --w: .08em; --len: 8em; --tail: 1.4em; --c: #ff7a59; }
+.clk--midnight .clk-readout {
+  top: 66%;
+  font-size: .7em;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+/* ---------- 3. Minimal ---------- */
+
+.clk--minimal .clk-face {
+  background: #fafafa;
+  box-shadow: 0 .5em 1.6em rgba(0, 0, 0, .12), inset 0 0 0 .06em rgba(0, 0, 0, .06);
+  --edge: -8.4em;
+  --tw-major: .22em;
+  --th-major: 1.3em;
+  --tc-major: #1b1b1b;
+  --c: #1b1b1b;
+  --cap: .55em;
+  --cap-c: #ff5a36;
+}
+.clk--minimal .clk-hand--hour   { --w: .42em; --len: 4.8em; }
+.clk--minimal .clk-hand--minute { --w: .26em; --len: 7.2em; }
+.clk--minimal .clk-hand--second { --w: .08em; --len: 8.2em; --tail: 1.8em; --c: #ff5a36; }
+
+/* ---------- 4. Neon ---------- */
+
+.clk--neon .clk-face {
+  background: #08070f;
+  border: .12em solid #00f0ff;
+  box-shadow: 0 0 .8em #00f0ff, 0 0 2.4em rgba(0, 240, 255, .35), inset 0 0 1.6em rgba(0, 240, 255, .25);
+  font-family: "Courier New", ui-monospace, monospace;
+  font-weight: 700;
+  color: #00f0ff;
+  text-shadow: 0 0 .3em #00f0ff, 0 0 .8em #00f0ff;
+  --edge: -9.2em;
+  --tw: .08em;
+  --th: .45em;
+  --tc: rgba(0, 240, 255, .45);
+  --tw-major: .16em;
+  --th-major: .9em;
+  --tc-major: #ff2bd6;
+  --nr: -7em;
+  --ns: 1.7em;
+  --cap: .7em;
+  --cap-c: #fff;
+}
+.clk--neon .clk-tick--major { box-shadow: 0 0 .4em #ff2bd6; }
+.clk--neon .clk-hand--hour   { --w: .42em; --len: 4.8em; --c: #ff2bd6; box-shadow: 0 0 .6em #ff2bd6; }
+.clk--neon .clk-hand--minute { --w: .28em; --len: 7em;   --c: #00f0ff; box-shadow: 0 0 .6em #00f0ff; }
+.clk--neon .clk-hand--second { --w: .1em;  --len: 8.2em; --tail: 1.4em; --c: #fff200; box-shadow: 0 0 .6em #fff200; }
+.clk--neon .clk-cap { box-shadow: 0 0 .6em #fff; }
+
+/* ---------- 5. Bauhaus ---------- */
+
+.clk--bauhaus .clk-face {
+  background: #efe6d2;
+  border: .7em solid #161616;
+  box-shadow: inset 0 0 0 1.7em #efe6d2, inset 0 0 0 1.85em #161616, 0 .6em 1.6em rgba(0, 0, 0, .25);
+  font-family: Futura, "Trebuchet MS", "Century Gothic", sans-serif;
+  font-weight: 800;
+  color: #161616;
+  --nr: -6.3em;
+  --ns: 2em;
+  --cap: 1.5em;
+  --cap-c: #161616;
+}
+.clk--bauhaus .clk-hand { border-radius: 0; }
+.clk--bauhaus .clk-hand--hour   { --w: .9em;  --len: 4.4em; --c: #1d4ed8; }
+.clk--bauhaus .clk-hand--minute { --w: .5em;  --len: 6.6em; --c: #dc2626; }
+.clk--bauhaus .clk-hand--second { --w: .22em; --len: 7.4em; --tail: 1.8em; --c: #f59e0b; }
+
+/* ---------- 6. Glass ---------- */
+
+.clk--glass .clk-face {
+  background: linear-gradient(145deg, rgba(255, 255, 255, .38), rgba(255, 255, 255, .08));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: .08em solid rgba(255, 255, 255, .55);
+  box-shadow: 0 1em 2.5em rgba(0, 0, 0, .25), inset 0 .1em .2em rgba(255, 255, 255, .6);
+  --edge: -8.6em;
+  --tw-major: .38em;
+  --th-major: .38em;
+  --tc-major: rgba(255, 255, 255, .9);
+  --c: #fff;
+  --cap: .8em;
+  --cap-c: #fff;
+}
+.clk--glass .clk-tick { border-radius: 50%; }
+.clk--glass .clk-hand { box-shadow: 0 .1em .3em rgba(0, 0, 0, .25); }
+.clk--glass .clk-hand--hour   { --w: .5em;  --len: 4.8em; }
+.clk--glass .clk-hand--minute { --w: .32em; --len: 7em; }
+.clk--glass .clk-hand--second { --w: .1em;  --len: 8em; --tail: 1.4em; --c: #8be9ff; }
+
+/* ---------- 7. Digital ---------- */
+
+.clk-digital {
+  padding: 1.6em 2.2em 1.4em;
+  border-radius: 1.2em;
+  background: #0a0f0b;
+  box-shadow: inset 0 0 0 .12em #1b2a1f, 0 .8em 2em rgba(0, 0, 0, .35);
+  color: #3dff8f;
+  text-shadow: 0 0 .4em rgba(61, 255, 143, .6);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  text-align: center;
+}
+.clk-digital-time {
+  font-size: 4em;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.clk-colon { transition: opacity .2s; }
+.clk-blink .clk-colon { opacity: .25; }
+.clk-digital-sec { font-size: .45em; opacity: .8; }
+.clk-digital-ampm { font-size: .3em; margin-left: .4em; vertical-align: .9em; opacity: .8; }
+.clk-digital-date {
+  margin-top: .9em;
+  font-size: .9em;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  opacity: .75;
+}
+
+/* ---------- 8. Rings ---------- */
+
+.clk-rings {
+  position: relative;
+  width: 20em;
+  height: 20em;
+  border-radius: 50%;
+  background: #111;
+  box-shadow: 0 .8em 2em rgba(0, 0, 0, .35);
+}
+.clk-rings svg { display: block; width: 100%; height: 100%; }
+.clk-ring, .clk-ring-track { fill: none; stroke-width: 12; stroke-linecap: round; }
+.clk-ring-track { opacity: .18; }
+.clk-ring--h { stroke: #ff4d6d; }
+.clk-ring--m { stroke: #ffb703; }
+.clk-ring--s { stroke: #3a86ff; }
+.clk-rings-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+}
+.clk-rings-time { font-size: 2.4em; font-weight: 600; font-variant-numeric: tabular-nums; }
+.clk-rings-sub {
+  margin-top: .5em;
+  font-size: .7em;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  opacity: .6;
+}
+
+/* ---------- 9. Binary ---------- */
+
+.clk-binary {
+  display: inline-flex;
+  gap: .7em;
+  padding: 1.6em 1.8em 1.2em;
+  border-radius: 1.2em;
+  background: #15122b;
+  box-shadow: 0 .8em 2em rgba(0, 0, 0, .35);
+  color: #cfc8ff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.clk-bin-col { display: flex; flex-direction: column; align-items: center; gap: .55em; }
+.clk-bin-col--gap { margin-left: .9em; }
+.clk-bit {
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .1);
+  transition: background .25s, box-shadow .25s;
+}
+.clk-bit.is-on { background: #8b5cf6; box-shadow: 0 0 .8em #8b5cf6; }
+.clk-bit.is-hidden { visibility: hidden; }
+.clk-bin-key { height: 1.7em; line-height: 1.7em; opacity: .45; }
+.clk-bin-digit { margin-top: .3em; height: 1.2em; font-size: 1.1em; font-weight: 600; }
+
+/* ---------- 10. Words ---------- */
+
+.clk-words {
+  width: 22em;
+  padding: 2em 2.2em;
+  border-radius: 1.2em;
+  background: #fbf6ee;
+  box-shadow: 0 .6em 1.8em rgba(0, 0, 0, .15);
+  color: #2a2118;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.clk-words-lead { display: block; margin-bottom: .4em; font-size: 1.1em; font-style: italic; opacity: .6; }
+.clk-words-main { display: block; font-size: 2.4em; line-height: 1.15; }
+.clk-words-exact {
+  margin: 1.2em 0 0;
+  color: #b0532c;
+  font: 600 .85em system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
