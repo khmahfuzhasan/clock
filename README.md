@@ -4,7 +4,7 @@
 
 ![All 10 clock designs](screenshot.png)
 
-Open `index.html` in a browser to see every design running live.
+**Live demo:** https://khmahfuzhasan.github.io/clock/
 
 ## The 10 designs
 
